@@ -1,5 +1,8 @@
 """Giao diện web: tìm sách từ ảnh bìa. Chạy: streamlit run app.py"""
+import json
+import os
 import tempfile
+from datetime import date
 from pathlib import Path
 
 import cv2
@@ -35,6 +38,48 @@ def draw_boxes(img_path, results, min_score):
             cv2.rectangle(img, (x1, y1), (x2, y2), color, t)
     return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
+
+# ---------- Chế độ công khai: mật khẩu + giới hạn lượt tìm để bảo vệ API key ----------
+PUBLIC = os.getenv("PUBLIC_MODE") == "1"                       # ẩn nút thêm corpus, bật giới hạn
+DAILY_LIMIT = int(os.getenv("MAX_SEARCHES_PER_DAY", "100"))     # tổng lượt tìm Google mỗi ngày
+SESSION_LIMIT = int(os.getenv("MAX_SEARCHES_PER_SESSION", "15"))  # lượt tìm mỗi người dùng
+USAGE_FILE = Path("usage.json")
+
+
+def require_password():
+    pw = os.getenv("APP_PASSWORD")
+    if not pw or st.session_state.get("auth"):
+        return
+    entered = st.text_input("Mật khẩu truy cập", type="password")
+    if entered == pw:
+        st.session_state.auth = True
+        st.rerun()
+    if entered:
+        st.error("Sai mật khẩu")
+    st.stop()
+
+
+def try_consume_search():
+    """Trả về (được phép, lý do từ chối). Chỉ giới hạn ở chế độ công khai."""
+    if not PUBLIC:
+        return True, ""
+    try:
+        data = json.loads(USAGE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        data = {}
+    if data.get("date") != str(date.today()):
+        data = {"date": str(date.today()), "count": 0}
+    if data["count"] >= DAILY_LIMIT:
+        return False, "Hệ thống đã hết lượt tìm Google trong hôm nay, vui lòng quay lại ngày mai."
+    if st.session_state.get("n_search", 0) >= SESSION_LIMIT:
+        return False, f"Bạn đã dùng hết {SESSION_LIMIT} lượt tìm Google trong phiên này."
+    data["count"] += 1
+    USAGE_FILE.write_text(json.dumps(data), encoding="utf-8")
+    st.session_state.n_search = st.session_state.get("n_search", 0) + 1
+    return True, ""
+
+
+require_password()
 
 # ---------- Thanh bên: cấu hình ----------
 with st.sidebar:
@@ -81,12 +126,16 @@ if "run" in st.session_state:
     query = st.text_input("Truy vấn (có thể chỉnh trước khi tìm)", ss.query, key=f"q{ss.run}")
     c1, c2 = st.columns(2)
     if c1.button("🔍 Tìm trên Google"):
-        try:
-            with st.spinner("Đang tìm..."):
-                ss.google = search_google(query, num=num, use_cache=use_cache)
-        except Exception as e:
-            st.error(f"Lỗi Serper: {e}")
-    if c2.button("➕ Thêm vào corpus", disabled=not ss.doc):
+        allowed, reason = try_consume_search()
+        if not allowed:
+            st.warning(reason)
+        else:
+            try:
+                with st.spinner("Đang tìm..."):
+                    ss.google = search_google(query, num=num, use_cache=use_cache)
+            except Exception as e:
+                st.error(f"Lỗi Serper: {e}")
+    if not PUBLIC and c2.button("➕ Thêm vào corpus", disabled=not ss.doc):
         corpus = load_corpus()
         if ss.doc in corpus:
             st.info("Tài liệu này đã có trong corpus.")
