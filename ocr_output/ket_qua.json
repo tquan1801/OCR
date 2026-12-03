@@ -1,12 +1,62 @@
 {
-  "image": "D:\\OCR\\PaddleOCR-main\\image.png",
+  "image": "D:\\Project\\OCR\\PaddleOCR-main\\images\\bia11.png",
   "language": "vi",
+  "preprocessed": true,
   "texts": [
     "HOANH THAI",
-    "tiéng tho dāi",
+    "tiéng thá dāi",
     "qua",
-    "rüng kim tuőc",
-    "NHA XUAT BÁN TRE"
+    "rüng kim tuc",
+    "NHA XUKT GÁN TRE"
+  ],
+  "keywords": [
+    "hoanh",
+    "thai",
+    "tiéng"
+  ],
+  "query": "hoanh thai tieng tha dai qua rung kim tuc",
+  "google_query": "hoanh thai tieng tha dai qua rung kim tuc",
+  "google_results": [
+    {
+      "title": "Tiếng thở dài qua rừng kim tước (tập truyện ngắn) - Hồ Anh Thái",
+      "link": "https://hopsach.vn/tieng-tho-dai-qua-rung-kim-tuoc-tap-truyen-ngan",
+      "snippet": "Tiếng thở dài qua rừng kim tước (tập truyện ngắn) - Hồ Anh Thái - 1998 - 539 trang - 1a. truyện, tiểu thuyết Việt Nam - Việt Nam, truyện ngắn - NXB Văn học ..."
+    },
+    {
+      "title": "TIẾNG THỞ DÀI QUA RỪNG KIM TƯỚC Hồ Anh Thái NXB Trẻ xuất bản năm 2014 312 trang Giá bìa",
+      "link": "https://www.facebook.com/thulambookstore/photos/ti%E1%BA%BFng-th%E1%BB%9F-d%C3%A0i-qua-r%E1%BB%ABng-kim-t%C6%B0%E1%BB%9Bc-h%E1%BB%93-anh-th%C3%A1i-nxb-tr%E1%BA%BB-xu%E1%BA%A5t-b%E1%BA%A3n-n%C4%83m-2014-312-trang/613800165484941/",
+      "snippet": "TIẾNG THỞ DÀI QUA RỪNG KIM TƯỚC Hồ Anh Thái NXB Trẻ xuất bản năm 2014 312 trang Giá bìa: 80.000 đồng Giá bán: 70.000 đồng Link Shopee: ..."
+    },
+    {
+      "title": "Nói bằng lời của mình ; Tiếng thở dài qua rừng kim tước | Sách",
+      "link": "https://thuvien.org/vietnam/sach/NDE7RGD",
+      "snippet": "Tác giả: Hồ Anh Thái; Nhà xuất bản: NXB Kim Đồng; Xuất bản: Hà Nội, 2007; Số trang · khổ · bìa: 287 trang · 24 cm · Bìa mềm; Thư viện Quốc gia Pháp (BnF) ..."
+    },
+    {
+      "title": "Tiếng Thở Dài Của Dòng Sông",
+      "link": "https://tieulun.hd.free.fr/download.php?file=TiengThoDaiCuaDongSong1_TuNguyenTinh",
+      "snippet": "Nơi nào có giọng nói rì rào qua kẽ lá là anh đến, mong tìm ra hơi hướng của chị. Anh bảo thật ngốc, lại còn lặn xuống sông nghe tiếng thở dài của dòng sông ..."
+    },
+    {
+      "title": "Tiếng thở dài qua rừng kim tước | Sách",
+      "link": "https://thuvien.org/vietnam/sach/3XTF86K",
+      "snippet": "Tiếng thở dài qua rừng kim tước. tập truyện ngắn. TV-3XTF86K. Tác giả: Hồ Anh Thái; Thể loại: Truyện ngắn; Nhà xuất bản: NXB Hội Nhà văn; Xuất bản: Hà Nội, 2003 ..."
+    },
+    {
+      "title": "phân tích bài tiếng thở dài qua rừng kim tước. từ đầu.về chỗ cũ. ( nội dung, biện pháp tu từ, tác dụng, đặc sắc nghệ thuật)",
+      "link": "https://hoidap247.com/cau-hoi/5864577",
+      "snippet": "phân tích bài tiếng thở dài qua rừng kim tước. từ đầu.về chỗ cũ. ( nội dung, biện pháp tu từ, tác dụng, đặc sắc nghệ thuật)."
+    },
+    {
+      "title": "https://luanvan.net.vn/luan-van/luan-van-nghe-thua...",
+      "link": "https://luanvan.net.vn/luan-van/luan-van-nghe-thuat-tran-thuat-truyen-ngan-ho-anh-thai-19100/",
+      "snippet": null
+    },
+    {
+      "title": "TiếNg Thở DàI Qua RừNg Kim TướC - Home",
+      "link": "https://m.facebook.com/pages/Ti%E1%BA%BFNg-Th%E1%BB%9F-D%C3%A0I-Qua-R%E1%BB%ABNg-Kim-T%C6%B0%E1%BB%9BC/104330942932298",
+      "snippet": "TiếNg Thở DàI Qua RừNg Kim TướC. 7 likes. Book. Like ... About. Mentions. Details. Page · Book."
+    }
   ],
   "search": null,
   "matches": []

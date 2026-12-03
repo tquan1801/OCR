@@ -23,3 +23,10 @@ dist/
 .vs/
 *.DS_Store
 *.log
+
+# kết quả chạy và cache
+ocr_output/
+corpus/serper_cache/
+anh_bia/
+tieu_thuyet/
+tmp_pre.png
